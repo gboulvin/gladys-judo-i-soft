@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the JUDO i-soft integration, created from the Gladys JavaScript template.
+- JUDO i-soft integration: one device per water softener of the JUDO cloud account (salt level, salt autonomy, water counter, regeneration running and count).
+- Scene triggers `regeneration_started` and `salt_low`, scene action `refresh_softeners`, dashboard widget `softener_status`.
+- "Test the connection" configuration action; texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather example, scene trigger, scene action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-judo-i-soft/commits/main

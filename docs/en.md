@@ -1,6 +1,6 @@
 # JUDO i-soft
 
-Adoucisseurs JUDO
+Monitor your JUDO i-soft water softener in Gladys: salt level, days of salt left, water counter and regeneration cycles. The data comes from the JUDO cloud (myjudo.eu), so the softener must be connected to your JUDO account.
 
 ## Installation
 
@@ -10,11 +10,23 @@ Adoucisseurs JUDO
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
 
-## Usage
+- **JUDO account** and **Password**: the account you use in the JUDO app. The password is stored as a secret.
+- **Low salt alert (days)**: the "salt running low" trigger fires below this many days of salt (default 14).
+- **Refresh interval (s)**: how often the cloud is read (default 300, minimum 60).
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Use **Test the connection** to check the account. Then open the Discovery tab and add your softener(s).
+
+## Devices
+
+Each softener exposes: salt level (%), salt autonomy (days), water counter (m³), regeneration running (on/off) and regeneration count. All are read-only.
+
+## Scenes and dashboards
+
+- Triggers: **Regeneration started** and **Salt running low** (with the softener and the days left as variables).
+- Action: **Refresh the softeners** reads the cloud now and returns how many softeners answered.
+- Widget **Water softener**: live values per softener, regeneration status and a refresh button.
 
 ## Help
 

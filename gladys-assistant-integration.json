@@ -3,79 +3,119 @@
   "type": "device",
   "name": "JUDO i-soft",
   "description": {
-    "en": "Adoucisseurs JUDO",
-    "fr": "Intégration JUDO i-soft pour Gladys Assistant.",
-    "de": "JUDO i-soft-Integration für Gladys Assistant.",
-    "es": "Integración de JUDO i-soft para Gladys Assistant."
+    "en": "Monitor your JUDO i-soft water softener: salt level, water use and regeneration.",
+    "fr": "Suivez votre adoucisseur JUDO i-soft : sel, consommation d'eau et régénération.",
+    "de": "Überwachen Sie Ihre JUDO i-soft Enthärtungsanlage: Salz, Wasserverbrauch, Regeneration.",
+    "es": "Controle su descalcificador JUDO i-soft: sal, consumo de agua y regeneración."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-judo-i-soft:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-judo-i-soft/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account you use in the JUDO app (myjudo.eu). The integration reads your softener(s) from the JUDO cloud.",
+        "fr": "Connectez-vous avec le compte de l'application JUDO (myjudo.eu). L'intégration lit vos adoucisseurs depuis le cloud JUDO.",
+        "de": "Melden Sie sich mit dem Konto der JUDO-App an (myjudo.eu). Die Integration liest Ihre Enthärtungsanlagen aus der JUDO-Cloud.",
+        "es": "Inicie sesión con la cuenta de la aplicación JUDO (myjudo.eu). La integración lee sus descalcificadores desde la nube de JUDO."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://myjudo.eu",
+          "label": {
+            "en": "JUDO portal",
+            "fr": "Portail JUDO",
+            "de": "JUDO-Portal",
+            "es": "Portal de JUDO"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "JUDO account",
+        "fr": "Compte JUDO",
+        "de": "JUDO-Konto",
+        "es": "Cuenta JUDO"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "User name of your JUDO account.",
+        "fr": "Identifiant de votre compte JUDO.",
+        "de": "Benutzername Ihres JUDO-Kontos.",
+        "es": "Nombre de usuario de su cuenta JUDO."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Password of your JUDO account.",
+        "fr": "Mot de passe de votre compte JUDO.",
+        "de": "Passwort Ihres JUDO-Kontos.",
+        "es": "Contraseña de su cuenta JUDO."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "salt_alert_days",
+      "type": "number",
+      "label": {
+        "en": "Low salt alert (days)",
+        "fr": "Alerte sel bas (jours)",
+        "de": "Salzwarnung (Tage)",
+        "es": "Alerta de sal baja (días)"
+      },
+      "description": {
+        "en": "The \"salt running low\" trigger fires when the remaining salt lasts less than this many days.",
+        "fr": "Le déclencheur « sel bientôt épuisé » part quand le sel restant dure moins de ce nombre de jours.",
+        "de": "Der Auslöser „Salz wird knapp“ greift, wenn das restliche Salz weniger Tage reicht.",
+        "es": "El disparador «sal casi agotada» se activa cuando la sal restante dura menos de estos días."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 14,
+      "min": 1,
+      "max": 365
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the JUDO cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud JUDO, en secondes (une minute minimum).",
+        "de": "Wie oft die JUDO-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube JUDO, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +125,155 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "regeneration_started",
+      "label": {
+        "en": "Regeneration started",
+        "fr": "Régénération démarrée",
+        "de": "Regeneration gestartet",
+        "es": "Regeneración iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A softener started a regeneration cycle.",
+        "fr": "Un adoucisseur a démarré un cycle de régénération.",
+        "de": "Eine Enthärtungsanlage hat einen Regenerationszyklus gestartet.",
+        "es": "Un descalcificador ha iniciado un ciclo de regeneración."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "salt_low",
+      "label": {
+        "en": "Salt running low",
+        "fr": "Sel bientôt épuisé",
+        "de": "Salz wird knapp",
+        "es": "Sal casi agotada"
+      },
+      "description": {
+        "en": "The remaining salt of a softener dropped below the alert threshold.",
+        "fr": "Le sel restant d'un adoucisseur est passé sous le seuil d'alerte.",
+        "de": "Das restliche Salz einer Enthärtungsanlage liegt unter der Warnschwelle.",
+        "es": "La sal restante de un descalcificador ha bajado del umbral de alerta."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
+        },
+        {
+          "key": "salt_days",
+          "type": "number",
+          "label": {
+            "en": "Days of salt left",
+            "fr": "Jours de sel restants",
+            "de": "Verbleibende Salztage",
+            "es": "Días de sal restantes"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_softeners",
+      "label": {
+        "en": "Refresh the softeners",
+        "fr": "Rafraîchir les adoucisseurs",
+        "de": "Enthärtungsanlagen aktualisieren",
+        "es": "Actualizar los descalcificadores"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the JUDO cloud now instead of waiting for the next refresh.",
+        "fr": "Lit le cloud JUDO maintenant, sans attendre le prochain rafraîchissement.",
+        "de": "Liest die JUDO-Cloud sofort, ohne die nächste Aktualisierung abzuwarten.",
+        "es": "Lee la nube JUDO ahora, sin esperar a la próxima actualización."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Softeners read",
+            "fr": "Adoucisseurs lus",
+            "de": "Gelesene Anlagen",
+            "es": "Descalcificadores leídos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "softener_status",
+      "label": {
+        "en": "Water softener",
+        "fr": "Adoucisseur",
+        "de": "Enthärtungsanlage",
+        "es": "Descalcificador"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Salt level, days of salt left, water counter and regeneration of your softeners.",
+        "fr": "Niveau de sel, jours de sel restants, compteur d'eau et régénération de vos adoucisseurs.",
+        "de": "Salzstand, verbleibende Salztage, Wasserzähler und Regeneration Ihrer Anlagen.",
+        "es": "Nivel de sal, días de sal restantes, contador de agua y regeneración de sus equipos."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30
     }
   ]
 }
