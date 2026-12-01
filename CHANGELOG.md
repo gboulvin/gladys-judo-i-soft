@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - JUDO i-soft integration: one device per water softener of the JUDO cloud account (salt level, salt autonomy, water counter, regeneration running and count).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example, scene trigger, scene action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-judo-i-soft/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-judo-i-soft/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-judo-i-soft/releases/tag/v1.1.0
