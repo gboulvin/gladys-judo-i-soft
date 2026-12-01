@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b4f8a"/>
+      <stop offset="1" stop-color="#0a2f57"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd4ff"/>
+      <stop offset="1" stop-color="#1ea0e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="650" cy="90" r="150" fill="#ffffff" opacity="0.05"/>
+  <circle cx="120" cy="470" r="120" fill="#ffffff" opacity="0.05"/>
+  <!-- softener tank with a salt level -->
+  <rect x="120" y="150" width="150" height="240" rx="28" fill="#ffffff"/>
+  <rect x="120" y="150" width="150" height="50" rx="28" fill="#d9e6f2"/>
+  <rect x="136" y="300" width="118" height="74" rx="14" fill="#e30613"/>
+  <rect x="136" y="300" width="118" height="22" rx="11" fill="#ff5a63"/>
+  <!-- water drop -->
+  <path d="M195 70 C 160 115 150 130 150 148 a45 45 0 0 0 90 0 C 240 130 230 115 195 70 Z" fill="url(#drop)"/>
+  <text x="330" y="255" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">JUDO</text>
+  <text x="332" y="335" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="400" fill="#7fd4ff">i-soft</text>
+  <text x="332" y="395" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#cfe6f7">Gladys Assistant</text>
+</svg>
